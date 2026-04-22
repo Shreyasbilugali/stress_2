@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Admin · Serene</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}?v=4" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <nav class="nav">
+    <a class="brand" href="{{ url_for('admin_dashboard') }}">
+      <span class="brand-dot"></span>
+      <span>Serene <span class="admin-badge">Admin</span></span>
+    </a>
+    <div class="nav-links">
+      <a href="{{ url_for('admin_dashboard') }}" class="active">Overview</a>
+      <a href="{{ url_for('admin_manage') }}">Admins</a>
+      <a href="/about">Student view</a>
+    </div>
+    <div class="nav-user">
+      <div class="avatar">{{ admin_email[0]|upper if admin_email else 'A' }}</div>
+      <span>{{ admin_email }}</span>
+      <a href="{{ url_for('admin_logout') }}" class="btn btn-ghost btn-sm">Logout</a>
+    </div>
+  </nav>
+
+  <main>
+    <section class="hero reveal" style="padding:40px 20px 30px;">
+      <span class="eyebrow">Admin overview</span>
+      <h1>Everything at a glance</h1>
+      <p class="lead">
+        Monitor registrations, check-ins, and stress trends across all students.
+      </p>
+    </section>
+
+    <section class="stat-cards reveal">
+      <div class="card">
+        <div class="val">{{ stats.users }}</div>
+        <div class="lbl">Registered students</div>
+      </div>
+      <div class="card">
+        <div class="val">{{ stats.scores }}</div>
+        <div class="lbl">Assessments taken</div>
+      </div>
+      <div class="card">
+        <div class="val">{{ stats.avg_pct if stats.avg_pct is not none else '—' }}{% if stats.avg_pct is not none %}%{% endif %}</div>
+        <div class="lbl">Average stress score</div>
+      </div>
+      <div class="card">
+        <div class="val">{{ stats.admins }}</div>
+        <div class="lbl">Admin accounts</div>
+      </div>
+    </section>
+
+    <section class="reveal">
+      <h2 class="section-head">Registered students</h2>
+      <div class="table-wrap">
+        <table class="table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Username</th>
+              <th class="right">Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for u in users %}
+            <tr>
+              <td class="muted">{{ u.id }}</td>
+              <td>{{ u.username }}</td>
+              <td class="right">
+                <form class="inline-form" method="POST"
+                      action="{{ url_for('admin_delete_user', user_id=u.id) }}"
+                      onsubmit="return confirm('Delete user &quot;{{ u.username }}&quot; and all their scores?');">
+                  <button class="btn btn-danger btn-sm" type="submit">Delete</button>
+                </form>
+              </td>
+            </tr>
+            {% else %}
+            <tr><td colspan="3" class="muted">No students yet.</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="reveal">
+      <h2 class="section-head">Recent assessment scores</h2>
+      <div class="table-wrap">
+        <table class="table">
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Student</th>
+              <th>Score</th>
+              <th>Band</th>
+              <th class="right">Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for s in scores %}
+            {% set band_class = 'low' if 'Low' in s.band else ('high' if 'High' in s.band else 'moderate') %}
+            <tr>
+              <td class="muted">{{ s.taken_at }}</td>
+              <td>{{ s.username }}</td>
+              <td>{{ s.score }} / {{ s.max_score }}</td>
+              <td><span class="band-pill {{ band_class }}">{{ s.band }}</span></td>
+              <td class="right">
+                <form class="inline-form" method="POST"
+                      action="{{ url_for('admin_delete_score', score_id=s.id) }}"
+                      onsubmit="return confirm('Delete this score entry?');">
+                  <button class="btn btn-danger btn-sm" type="submit">Delete</button>
+                </form>
+              </td>
+            </tr>
+            {% else %}
+            <tr><td colspan="5" class="muted">No assessments taken yet.</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer>© Serene · Admin panel</footer>
+  <script src="{{ url_for('static', filename='script.js') }}?v=4"></script>
+</body>
+</html>

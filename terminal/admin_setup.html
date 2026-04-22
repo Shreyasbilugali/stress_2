@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Admin setup · Serene</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}?v=4" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="auth-wrap">
+    <div class="auth-card reveal">
+      <a href="/" class="brand" style="justify-content:center; margin-bottom:18px;">
+        <span class="brand-dot"></span>
+        <span>Serene <span class="admin-badge">Admin</span></span>
+      </a>
+      <h1>First-time setup</h1>
+      <p class="auth-sub">
+        Create the first administrator account. You can add more admins later from inside the panel.
+      </p>
+
+      {% if error %}<div class="flash">{{ error }}</div>{% endif %}
+
+      <form method="POST" action="{{ url_for('admin_setup') }}">
+        <div class="field">
+          <label for="email">Admin email</label>
+          <input id="email" name="email" type="email" placeholder="you@example.com" required />
+        </div>
+        <div class="field">
+          <label for="phone">Admin phone (optional)</label>
+          <input id="phone" name="phone" type="tel" placeholder="+91 9876543210" />
+        </div>
+        <div class="field">
+          <label for="password">Password (min 6 chars)</label>
+          <input id="password" name="password" type="password" minlength="6" required />
+        </div>
+        <div class="field">
+          <label for="confirm">Confirm password</label>
+          <input id="confirm" name="confirm" type="password" minlength="6" required />
+        </div>
+        <button class="btn btn-primary" type="submit">Create admin &amp; sign in</button>
+      </form>
+
+      <p class="auth-alt">Back to <a href="/login">student login</a></p>
+    </div>
+  </div>
+  <script src="{{ url_for('static', filename='script.js') }}?v=4"></script>
+</body>
+</html>

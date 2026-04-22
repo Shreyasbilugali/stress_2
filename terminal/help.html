@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Help · Serene</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <nav class="nav">
+    <a class="brand" href="/dashboard"><span class="brand-dot"></span><span>Serene</span></a>
+    <div class="nav-links">
+      <a href="/dashboard">Home</a>
+      <a href="/assessment">Assessment</a>
+      <a href="/coping">Coping</a>
+      <a href="/time">Time</a>
+      <a href="/help" class="active">Help</a>
+      <a href="/about">About</a>
+    </div>
+    <div class="nav-user">
+      {% if admin_email %}<a href="{{ url_for('admin_dashboard') }}" class="btn btn-ghost btn-sm">← Admin</a>{% endif %}
+      {% if user %}<div class="avatar">{{ user[0]|upper }}</div><span>{{ user }}</span>{% endif %}
+    </div>
+  </nav>
+
+  <main>
+    <section class="hero reveal">
+      <span class="eyebrow">Reach out</span>
+      <h1>You don't have to figure this out alone</h1>
+      <p class="lead">
+        If things feel heavy, talking to someone — a friend, a helpline, a professional — is a strong first step.
+        Here are people who listen.
+      </p>
+    </section>
+
+    <section class="reveal">
+      <div class="list-item">
+        <div class="icon">🇮🇳</div>
+        <div>
+          <h3>iCall (India)</h3>
+          <p>Free psychosocial helpline by TISS. Mon–Sat, 8 AM – 10 PM. Call <a href="tel:9152987821">9152987821</a> or email icall@tiss.edu.</p>
+        </div>
+      </div>
+      <div class="list-item">
+        <div class="icon">☎️</div>
+        <div>
+          <h3>Vandrevala Foundation (India, 24×7)</h3>
+          <p>Free mental health helpline, available any time. Call <a href="tel:18602662345">1860-266-2345</a>.</p>
+        </div>
+      </div>
+      <div class="list-item">
+        <div class="icon">🌐</div>
+        <div>
+          <h3>AASRA (India, 24×7)</h3>
+          <p>Confidential emotional support. Call <a href="tel:9820466726">+91 9820466726</a>.</p>
+        </div>
+      </div>
+      <div class="list-item">
+        <div class="icon">💬</div>
+        <div>
+          <h3>988 Suicide &amp; Crisis Lifeline (US)</h3>
+          <p>24×7 free support. Call or text <strong>988</strong>, or visit <a href="https://988lifeline.org" target="_blank" rel="noopener">988lifeline.org</a>.</p>
+        </div>
+      </div>
+      <div class="list-item">
+        <div class="icon">🌍</div>
+        <div>
+          <h3>International directory</h3>
+          <p>Find a helpline near you at <a href="https://findahelpline.com" target="_blank" rel="noopener">findahelpline.com</a>.</p>
+        </div>
+      </div>
+      <div class="list-item">
+        <div class="icon">🩺</div>
+        <div>
+          <h3>Talk to a professional</h3>
+          <p>A therapist or counselor can help more than most people realize. Many offer sliding-scale or online sessions.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="page" style="padding-top:40px; text-align:center;">
+      <div class="card reveal" style="max-width:620px; margin:0 auto;">
+        <h3>If you're in immediate danger</h3>
+        <p>Please contact your local emergency number right away, or reach out to someone you trust who can be with you.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>© Serene · Asking for help is a sign of strength.</footer>
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

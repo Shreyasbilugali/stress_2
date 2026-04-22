@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Coping · Serene</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <nav class="nav">
+    <a class="brand" href="/dashboard"><span class="brand-dot"></span><span>Serene</span></a>
+    <div class="nav-links">
+      <a href="/dashboard">Home</a>
+      <a href="/assessment">Assessment</a>
+      <a href="/coping" class="active">Coping</a>
+      <a href="/time">Time</a>
+      <a href="/help">Help</a>
+      <a href="/about">About</a>
+    </div>
+    <div class="nav-user">
+      {% if admin_email %}<a href="{{ url_for('admin_dashboard') }}" class="btn btn-ghost btn-sm">← Admin</a>{% endif %}
+      {% if user %}<div class="avatar">{{ user[0]|upper }}</div><span>{{ user }}</span>{% endif %}
+    </div>
+  </nav>
+
+  <main>
+    <section class="hero reveal">
+      <span class="eyebrow">Coping toolkit</span>
+      <h1>Small resets that change your day</h1>
+      <p class="lead">
+        When stress builds up, your body and mind need tiny moments of pause.
+        Try the guided breathing below — just three minutes can shift how you feel.
+      </p>
+    </section>
+
+    <section class="reveal">
+      <h2 style="text-align:center;">Guided breathing · 4-4-6</h2>
+      <p class="lead" style="text-align:center;">Inhale 4s · Hold 4s · Exhale 6s</p>
+
+      <div class="breath-stage">
+        <div id="breathCircle" class="breath-circle">Ready</div>
+      </div>
+
+      <div class="btn-row">
+        <button id="breathStart" class="btn btn-primary">Begin</button>
+        <button id="breathStop" class="btn btn-ghost" disabled>Stop</button>
+      </div>
+    </section>
+
+    <section class="page" style="padding-top:60px;">
+      <h2 class="section-head reveal">More ways to reset</h2>
+      <div class="grid">
+        <div class="card reveal">
+          <div class="icon">🌱</div>
+          <h3>5-4-3-2-1 grounding</h3>
+          <p>Name 5 things you see, 4 you can touch, 3 you hear, 2 you smell, 1 you taste. It anchors you to the present.</p>
+        </div>
+        <div class="card reveal">
+          <div class="icon">🚶</div>
+          <h3>10-minute walk</h3>
+          <p>Leave your phone. Notice the sky, a tree, a sound. Light movement shifts cortisol and clears thoughts.</p>
+        </div>
+        <div class="card reveal">
+          <div class="icon">📓</div>
+          <h3>Brain dump</h3>
+          <p>Set a 5-minute timer and write everything on your mind. Don't edit. The page holds it so you don't have to.</p>
+        </div>
+        <div class="card reveal">
+          <div class="icon">💧</div>
+          <h3>Water &amp; sleep</h3>
+          <p>Dehydration and poor sleep amplify everything. A glass of water and an earlier bedtime are underrated tools.</p>
+        </div>
+        <div class="card reveal">
+          <div class="icon">🎧</div>
+          <h3>Slow music</h3>
+          <p>Music under 80 BPM slows your heart rate. Keep a "calm" playlist ready for the moments you need it.</p>
+        </div>
+        <div class="card reveal">
+          <div class="icon">🤝</div>
+          <h3>Talk to one person</h3>
+          <p>Connection matters. Send a short message to someone who makes you feel safe — even just "thinking of you."</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>© Serene · Progress, not perfection.</footer>
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

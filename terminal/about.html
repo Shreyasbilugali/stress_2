@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>About · Serene</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <nav class="nav">
+    <a class="brand" href="/dashboard"><span class="brand-dot"></span><span>Serene</span></a>
+    <div class="nav-links">
+      <a href="/dashboard">Home</a>
+      <a href="/assessment">Assessment</a>
+      <a href="/coping">Coping</a>
+      <a href="/time">Time</a>
+      <a href="/help">Help</a>
+      <a href="/about" class="active">About</a>
+    </div>
+    <div class="nav-user">
+      {% if admin_email %}<a href="{{ url_for('admin_dashboard') }}" class="btn btn-ghost btn-sm">← Admin</a>{% endif %}
+      {% if user %}<div class="avatar">{{ user[0]|upper }}</div><span>{{ user }}</span>{% endif %}
+    </div>
+  </nav>
+
+  <main>
+    <section class="hero reveal">
+      <span class="eyebrow">Our story</span>
+      <h1>Built to be a quiet companion</h1>
+      <p class="lead">
+        Serene is a small, thoughtful space for understanding stress and practicing
+        the tiny habits that bring calm back. No ads, no pressure — just tools that work.
+      </p>
+    </section>
+
+    <section class="about-split reveal">
+      <div class="card">
+        <div class="icon">💡</div>
+        <h3>Why this exists</h3>
+        <p>
+          Stress doesn't always look like a crisis. It looks like a tense jaw, an
+          email you keep putting off, a night of shallow sleep. Most tools ignore
+          the everyday version. We wanted something gentler.
+        </p>
+      </div>
+      <div class="card">
+        <div class="icon">🎯</div>
+        <h3>What we believe</h3>
+        <p>
+          Small resets beat heroic overhauls. A 4-minute breathing practice done on
+          a Tuesday morning matters more than a weekend wellness retreat you never
+          get around to.
+        </p>
+      </div>
+    </section>
+
+    <section class="reveal" style="margin-top:40px;">
+      <div class="stat-row">
+        <div class="stat"><b>4 min</b><span>daily breathing practice</span></div>
+        <div class="stat"><b>8 Qs</b><span>to reflect on your week</span></div>
+        <div class="stat"><b>25/5</b><span>Pomodoro rhythm</span></div>
+      </div>
+    </section>
+
+    <section class="page" style="padding-top:60px;">
+      <h2 class="section-head reveal">What's next</h2>
+      <div class="grid">
+        <div class="card reveal">
+          <div class="icon">📔</div>
+          <h3>Journaling prompts</h3>
+          <p>Short prompts to loosen what's stuck in your head — coming soon.</p>
+        </div>
+        <div class="card reveal">
+          <div class="icon">🔔</div>
+          <h3>Gentle reminders</h3>
+          <p>Opt-in nudges to stretch, drink water, or step outside.</p>
+        </div>
+        <div class="card reveal">
+          <div class="icon">📊</div>
+          <h3>Track your check-ins</h3>
+          <p>See how your assessment score shifts as your habits settle in.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="hero reveal" style="padding-top:60px;">
+      <h2>Ready to check in?</h2>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="/assessment">Take the assessment</a>
+        <a class="btn btn-ghost" href="/coping">Start a breathing exercise</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>© Serene · Made with care for everyday calm.</footer>
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

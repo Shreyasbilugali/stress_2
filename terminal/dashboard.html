@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Dashboard · Serene</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <nav class="nav">
+    <a class="brand" href="/dashboard">
+      <span class="brand-dot"></span>
+      <span>Serene</span>
+    </a>
+    <div class="nav-links">
+      <a href="/dashboard" class="active">Home</a>
+      <a href="/assessment">Assessment</a>
+      <a href="/coping">Coping</a>
+      <a href="/time">Time</a>
+      <a href="/help">Help</a>
+      <a href="/about">About</a>
+    </div>
+    <div class="nav-user">
+      {% if admin_email %}
+      <a href="{{ url_for('admin_dashboard') }}" class="btn btn-ghost btn-sm">← Admin</a>
+      {% endif %}
+      {% if user %}
+      <div class="avatar">{{ user[0]|upper }}</div>
+      <span>{{ user }}</span>
+      <a href="/logout" class="btn btn-ghost" style="padding:6px 14px; font-size:0.85rem;">Logout</a>
+      {% endif %}
+    </div>
+  </nav>
+
+  <main>
+    <section class="hero reveal">
+      <span class="eyebrow">Your space</span>
+      <h1>Hello {{ user or 'friend' }}, breathe in.</h1>
+      <p class="lead">
+        A quiet place to understand your stress, learn what helps, and build habits that last.
+        Start wherever feels right.
+      </p>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="/assessment">Take the assessment</a>
+        <a class="btn btn-ghost" href="/coping">Try a breathing exercise</a>
+      </div>
+    </section>
+
+    {% if history %}
+    <section class="reveal" style="margin-bottom:32px;">
+      <h2 class="section-head">Your recent check-ins</h2>
+      <div class="grid">
+        {% for h in history %}
+        <div class="card">
+          <div class="icon">📊</div>
+          <h3>{{ h.band }}</h3>
+          <p>Score <strong>{{ h.score }} / {{ h.max_score }}</strong></p>
+          <p style="font-size:0.82rem; margin-top:4px;">{{ h.taken_at }}</p>
+        </div>
+        {% endfor %}
+      </div>
+    </section>
+    {% endif %}
+
+    <section class="grid">
+      <div class="card reveal">
+        <div class="icon">🧭</div>
+        <h3>Assessment</h3>
+        <p>Short, reflective questionnaire to gauge your current stress level and get gentle guidance.</p>
+        <a class="more" href="/assessment">Start</a>
+      </div>
+      <div class="card reveal">
+        <div class="icon">🌬️</div>
+        <h3>Coping strategies</h3>
+        <p>Guided breathing, grounding techniques, and everyday habits that help you reset.</p>
+        <a class="more" href="/coping">Explore</a>
+      </div>
+      <div class="card reveal">
+        <div class="icon">⏱️</div>
+        <h3>Time &amp; focus</h3>
+        <p>A Pomodoro timer and planning ideas to reduce overwhelm and protect your energy.</p>
+        <a class="more" href="/time">Focus</a>
+      </div>
+      <div class="card reveal">
+        <div class="icon">💬</div>
+        <h3>Get help</h3>
+        <p>Curated resources and hotlines if you'd like to talk to someone who can listen.</p>
+        <a class="more" href="/help">View</a>
+      </div>
+      <div class="card reveal">
+        <div class="icon">✨</div>
+        <h3>About Serene</h3>
+        <p>The story and mission behind this space, and why small daily check-ins matter.</p>
+        <a class="more" href="/about">Read</a>
+      </div>
+      <div class="card reveal">
+        <div class="icon">📈</div>
+        <h3>Daily tip</h3>
+        <p>Pause, drop your shoulders, and take three slow breaths. Small resets add up.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>© Serene · A gentle companion for everyday calm.</footer>
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

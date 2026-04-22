@@ -1,0 +1,22 @@
+# Database (contains user credentials — never commit)
+users.db
+*.sqlite
+*.sqlite3
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+
+# Local tooling / IDE
+.claude/
+.vscode/
+.idea/
+.DS_Store
+
+# Environment / secrets
+.env
+.env.*

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sign in · Serene</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  {% if admin_email %}
+  <a href="{{ url_for('admin_dashboard') }}" class="btn btn-ghost btn-sm"
+     style="position:fixed; top:20px; right:20px; z-index:30;">← Back to Admin</a>
+  {% endif %}
+  <div class="auth-wrap">
+    <div class="auth-card reveal">
+      <a href="/" class="brand" style="justify-content:center; margin-bottom:18px;">
+        <span class="brand-dot"></span>
+        <span>Serene</span>
+      </a>
+      <h1>Welcome back</h1>
+      <p class="auth-sub">Sign in to continue your wellbeing journey.</p>
+
+      {% if error %}<div class="flash">{{ error }}</div>{% endif %}
+
+      <form method="POST" action="/login">
+        <div class="field">
+          <label for="username">Username</label>
+          <input id="username" name="username" type="text" placeholder="your name" required />
+        </div>
+        <div class="field">
+          <label for="password">Password</label>
+          <input id="password" name="password" type="password" placeholder="••••••••" required />
+        </div>
+        <button class="btn btn-primary" type="submit">Sign in</button>
+      </form>
+
+      <p class="auth-alt">New here? <a href="/register">Create an account</a></p>
+
+      <div style="border-top: 1px solid var(--glass-border); margin: 18px 0 14px; position: relative; text-align: center;">
+        <span style="position: absolute; top: -10px; left: 50%; transform: translateX(-50%); padding: 0 12px; background: #201a4a; color: var(--text-dim); font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase;">or</span>
+      </div>
+
+      <a href="{{ url_for('admin_login') }}" class="btn btn-ghost" style="text-align:center;">
+        Sign in as admin →
+      </a>
+    </div>
+  </div>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

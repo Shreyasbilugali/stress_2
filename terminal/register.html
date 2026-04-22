@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Create account · Serene</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  {% if admin_email %}
+  <a href="{{ url_for('admin_dashboard') }}" class="btn btn-ghost btn-sm"
+     style="position:fixed; top:20px; right:20px; z-index:30;">← Back to Admin</a>
+  {% endif %}
+  <div class="auth-wrap">
+    <div class="auth-card reveal">
+      <a href="/" class="brand" style="justify-content:center; margin-bottom:18px;">
+        <span class="brand-dot"></span>
+        <span>Serene</span>
+      </a>
+      <h1>Create account</h1>
+      <p class="auth-sub">A calmer mind starts with a single step.</p>
+
+      {% if error %}<div class="flash">{{ error }}</div>{% endif %}
+
+      <form method="POST" action="/register">
+        <div class="field">
+          <label for="username">Choose a username</label>
+          <input id="username" name="username" type="text" placeholder="e.g. quietmind" required />
+        </div>
+        <div class="field">
+          <label for="password">Choose a password</label>
+          <input id="password" name="password" type="password" placeholder="at least 6 characters" minlength="6" required />
+        </div>
+        <button class="btn btn-primary" type="submit">Create account</button>
+      </form>
+
+      <p class="auth-alt">Already have one? <a href="/login">Sign in</a></p>
+    </div>
+  </div>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

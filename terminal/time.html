@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Time &amp; focus · Serene</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <nav class="nav">
+    <a class="brand" href="/dashboard"><span class="brand-dot"></span><span>Serene</span></a>
+    <div class="nav-links">
+      <a href="/dashboard">Home</a>
+      <a href="/assessment">Assessment</a>
+      <a href="/coping">Coping</a>
+      <a href="/time" class="active">Time</a>
+      <a href="/help">Help</a>
+      <a href="/about">About</a>
+    </div>
+    <div class="nav-user">
+      {% if admin_email %}<a href="{{ url_for('admin_dashboard') }}" class="btn btn-ghost btn-sm">← Admin</a>{% endif %}
+      {% if user %}<div class="avatar">{{ user[0]|upper }}</div><span>{{ user }}</span>{% endif %}
+    </div>
+  </nav>
+
+  <main>
+    <section class="hero reveal">
+      <span class="eyebrow">Focus</span>
+      <h1>Less hustle, more rhythm</h1>
+      <p class="lead">
+        Overwhelm is often a timing problem, not a capacity problem.
+        Try a focus block — work in a burst, then actually rest.
+      </p>
+    </section>
+
+    <section class="reveal">
+      <div class="timer-wrap">
+        <div id="timerFace" class="timer-face">
+          <div id="timerMode" class="timer-mode">Focus</div>
+          <div id="timerTime" class="timer-time">25:00</div>
+        </div>
+        <div class="preset-row">
+          <button class="preset" data-mins="25" data-mode="Focus">Focus · 25</button>
+          <button class="preset" data-mins="50" data-mode="Deep work">Deep · 50</button>
+          <button class="preset" data-mins="5"  data-mode="Short break">Short · 5</button>
+          <button class="preset" data-mins="15" data-mode="Long break">Long · 15</button>
+        </div>
+        <div class="btn-row">
+          <button id="timerStart" class="btn btn-primary">Start</button>
+          <button id="timerReset" class="btn btn-ghost">Reset</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="page" style="padding-top:60px;">
+      <h2 class="section-head reveal">Gentle time habits</h2>
+      <div class="grid">
+        <div class="card reveal">
+          <div class="icon">🎯</div>
+          <h3>One thing first</h3>
+          <p>Each morning, pick the single task that would make today feel like a win. Start there before the noise.</p>
+        </div>
+        <div class="card reveal">
+          <div class="icon">🧱</div>
+          <h3>Block, don't multitask</h3>
+          <p>Give one task a 25-minute block with your notifications off. Context-switching is the real time thief.</p>
+        </div>
+        <div class="card reveal">
+          <div class="icon">🌙</div>
+          <h3>Shutdown ritual</h3>
+          <p>End the day with a 5-minute close: clear tabs, jot tomorrow's top task, and actually step away.</p>
+        </div>
+        <div class="card reveal">
+          <div class="icon">📱</div>
+          <h3>Phone boundaries</h3>
+          <p>Keep your phone out of the bedroom, or at least out of arm's reach during focus blocks.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>© Serene · Rest is part of the work.</footer>
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
